@@ -9,9 +9,16 @@
 <form asp-action="Create" method="post">
 
     <div class="form-group">
-        <label asp-for="Category"></label>
-        <input asp-for="Category" class="form-control" />
-        <span asp-validation-for="Category" class="text-danger"></span>
+        <label asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId" class="form-control">
+            <option value="">Select a Category</option>
+
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.CategoryId">@c.CategoryName</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
 
     <div class="form-group">
@@ -47,9 +54,20 @@
     <div class="form-group">
         <label asp-for="Edited"></label>
         <select asp-for="Edited" class="form-control">
-            <option value="false">No</option>
-            <option value="true">Yes</option>
+            <option value="">Select One</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
         </select>
+        <span asp-validation-for="Edited" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CopiedToPlex"></label>
+        <select asp-for="CopiedToPlex" class="form-control">
+            <option value="">Select One</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+        <span asp-validation-for="CopiedToPlex" class="text-danger"></span>
     </div>
 
     <div class="form-group">

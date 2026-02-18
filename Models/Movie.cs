@@ -1,31 +1,36 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
-namespace Mission06_LastName.Models
+namespace Mission06_LastName.Models;
+
+public partial class Movie
 {
-    public class Movie
-    {
-        public int MovieId { get; set; }
+    public int MovieId { get; set; }
 
-        [Required]
-        public string Category { get; set; } = string.Empty;
+    public int? CategoryId { get; set; }
 
-        [Required]
-        public string Title { get; set; } = string.Empty;
+    [Required]
+    public string Title { get; set; } = string.Empty;
 
-        [Required]
-        public int Year { get; set; }
+    [Required]
+    [Range(1888, 3000, ErrorMessage = "Year must be 1888 or later.")]
+    public int Year { get; set; }
 
-        [Required]
-        public string Director { get; set; } = string.Empty;
+    public string? Director { get; set; }
 
-        [Required]
-        public string Rating { get; set; } = string.Empty; // G, PG, PG-13, R
+    public string? Rating { get; set; }
 
-        public bool Edited { get; set; }  // true/false (not required) :contentReference[oaicite:1]{index=1}
+    [Required]
+    public int Edited { get; set; }
 
-        public string? LentTo { get; set; } // not required :contentReference[oaicite:2]{index=2}
+    public string? LentTo { get; set; }
 
-        [StringLength(25)]
-        public string? Notes { get; set; } // not required, max 25 chars :contentReference[oaicite:3]{index=3}
-    }
+    [Required]
+    public int CopiedToPlex { get; set; }
+
+    [MaxLength(25)]
+    public string? Notes { get; set; }
+
+    public virtual Category? Category { get; set; }
 }
