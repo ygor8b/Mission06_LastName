@@ -1,7 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using Mission06_LastName.Models;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<MovieCollectionContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("MovieConnection")));
+
 
 var app = builder.Build();
 
@@ -24,6 +31,10 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<MovieCollectionContext>();
+    SeedData.EnsurePopulated(context);
+}
 
 app.Run();
